@@ -861,6 +861,68 @@ footer {
     </div>
   </div>
 </section>
+  
+  <!-- BOOKING CALENDAR -->
+<section class="booking" id="booking">
+  <div class="reveal">
+    <p class="section-eyebrow">Schedule Online</p>
+    <h2 class="section-title">Book Your <em>Free</em><br>Google Meet Session</h2>
+    <p class="section-lead">Pick a date and time directly from the calendar below. A Google Meet link is automatically sent to your email the moment you confirm.</p>
+  </div>
+ 
+  <div class="reveal" style="transition-delay:0.15s; margin-top: 48px;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;">
+      <div style="background: var(--navy-mid); border: 1px solid rgba(200,169,110,0.15); border-left: 3px solid var(--gold); padding: 20px 24px; display:flex; align-items:center; gap:14px;">
+        <span style="font-size:24px;">📅</span>
+        <div>
+          <div style="font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:4px;">Step 1</div>
+          <div style="font-size:14px; color:var(--cream); font-weight:500;">Pick a date &amp; time</div>
+          <div style="font-size:12px; color:var(--slate); font-weight:300; margin-top:2px;">Choose any available slot below</div>
+        </div>
+      </div>
+      <div style="background: var(--navy-mid); border: 1px solid rgba(200,169,110,0.15); border-left: 3px solid var(--gold); padding: 20px 24px; display:flex; align-items:center; gap:14px;">
+        <span style="font-size:24px;">📧</span>
+        <div>
+          <div style="font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:4px;">Step 2</div>
+          <div style="font-size:14px; color:var(--cream); font-weight:500;">Get your Google Meet link</div>
+          <div style="font-size:12px; color:var(--slate); font-weight:300; margin-top:2px;">Sent instantly to your email</div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Google Calendar Embed -->
+    <div style="background: var(--navy-mid); border: 1px solid rgba(200,169,110,0.2); border-top: 3px solid var(--gold); overflow: hidden;">
+      <div style="padding: 16px 24px; border-bottom: 1px solid rgba(200,169,110,0.1); display:flex; align-items:center; gap:10px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;">
+          <rect x="3" y="4" width="18" height="18" rx="2" stroke="#c8a96e" stroke-width="1.5"/>
+          <path d="M3 9h18" stroke="#c8a96e" stroke-width="1.5"/>
+          <path d="M8 2v4M16 2v4" stroke="#c8a96e" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span style="font-size:13px; font-weight:500; color:var(--gold); letter-spacing:1px;">Google Calendar — Free Session Booking</span>
+        <a href="https://calendar.app.google/dtA1g6McqnmMMpRu5" target="_blank" style="margin-left:auto; font-size:11px; color:var(--slate); text-decoration:none; font-weight:400; letter-spacing:1px; text-transform:uppercase; border: 1px solid rgba(200,169,110,0.25); padding: 5px 12px; transition: color 0.2s;" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--slate)'">Open in new tab ↗</a>
+      </div>
+      <iframe
+        src="https://calendar.app.google/dtA1g6McqnmMMpRu5"
+        style="width:100%; height:700px; border:none; display:block; background: #fff;"
+        frameborder="0"
+        scrolling="yes"
+        title="Book a free Google Meet session"
+        allow="camera; microphone; fullscreen">
+      </iframe>
+    </div>
+ 
+    <!-- Fallback CTA -->
+    <div style="margin-top: 20px; background: var(--gold-dim); border: 1px solid rgba(200,169,110,0.25); padding: 18px 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div style="font-size:13px; color:var(--slate); font-weight:300;">
+        Calendar not loading? &nbsp;<strong style="color:var(--cream); font-weight:500;">Book directly:</strong>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <a href="https://calendar.app.google/dtA1g6McqnmMMpRu5" target="_blank" style="background:var(--gold); color:var(--navy); padding:10px 22px; font-size:13px; font-weight:600; letter-spacing:1px; text-transform:uppercase; text-decoration:none; transition: background 0.2s;" onmouseover="this.style.background='var(--gold-light)'" onmouseout="this.style.background='var(--gold)'">Open Google Calendar ↗</a>
+        <a href="tel:6157175571" style="color:var(--gold); font-size:13px; font-weight:500; text-decoration:none; border:1px solid rgba(200,169,110,0.35); padding:10px 22px; transition: background 0.2s;" onmouseover="this.style.background='var(--gold-dim)'" onmouseout="this.style.background='transparent'">(615) 717-5571</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- FOOTER -->
 <footer>
