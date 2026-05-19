@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expert Math Tutoring — SAT · MCAT · GRE</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #0c1a35;
+  --navy-deep: #07101f;
+  --navy-mid: #0a1628;
+  --gold: #c8a96e;
+  --gold-light: #e0c990;
+  --gold-dim: rgba(200,169,110,0.15);
+  --slate: #8fa3c0;
+  --cream: #f5f0e8;
+  --text-muted: rgba(143,163,192,0.8);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy-deep);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(7,16,31,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200,169,110,0.12);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--slate);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--navy) !important;
+  padding: 10px 24px;
+  font-weight: 600 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta:hover { background: var(--gold-light) !important; color: var(--navy) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 120px 60px 80px;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(200,169,110,0.07) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 80% at 10% 80%, rgba(15,30,60,0.8) 0%, transparent 60%);
+  z-index: 0;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(200,169,110,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,169,110,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 0;
+}
+
+.hero-formula {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 260px;
+  font-weight: 900;
+  font-style: italic;
+  color: rgba(200,169,110,0.04);
+  line-height: 1;
+  z-index: 0;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.1s forwards;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  font-weight: 900;
+  line-height: 0.95;
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.25s forwards;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-subtitle {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.4s forwards;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.55s forwards;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--navy);
+  padding: 16px 36px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  padding: 15px 36px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1.5px solid var(--gold);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-outline:hover { background: var(--gold-dim); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex;
+  gap: 48px;
+  margin-top: 64px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(200,169,110,0.15);
+  opacity: 0;
+  animation: fadeUp 0.7s 0.7s forwards;
+}
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--slate);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── GOLD BAR ── */
+.gold-bar {
+  background: var(--gold);
+  padding: 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.gold-bar-item {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.gold-bar-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--navy);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+/* ── SECTIONS COMMON ── */
+section {
+  padding: 100px 60px;
+}
+
+.section-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.section-title em { font-style: italic; color: var(--gold); }
+
+.section-lead {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+/* ── SUBJECTS ── */
+.subjects { background: var(--navy); }
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 60px;
+}
+
+.subject-card {
+  background: var(--navy-mid);
+  padding: 40px 36px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  cursor: default;
+}
+
+.subject-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px;
+  height: 0;
+  background: var(--gold);
+  transition: height 0.4s;
+}
+
+.subject-card:hover { background: #0e1f3a; }
+.subject-card:hover::before { height: 100%; }
+
+.subject-tag {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 8px 20px;
+  margin-bottom: 20px;
+}
+
+.subject-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.subject-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+.subject-subs {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.subject-sub-pill {
+  background: var(--gold-dim);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border: 1px solid rgba(200,169,110,0.2);
+}
+
+/* ── HOW IT WORKS ── */
+.how { background: var(--navy-deep); }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 60px;
+  position: relative;
+}
+
+.steps::before {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+
+.step {
+  padding: 0 24px;
+  text-align: center;
+  position: relative;
+}
+
+.step-num {
+  width: 64px;
+  height: 64px;
+  border: 1.5px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 28px;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--navy-deep);
+  position: relative;
+  z-index: 1;
+}
+
+.step-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.step-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--slate);
+  line-height: 1.7;
+}
+
+/* ── ABOUT / PHD ── */
+.about {
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-badge {
+  background: var(--gold);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.about-badge .phd-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.about-badge .phd-small {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(12,26,53,0.65);
+  margin-top: 4px;
+}
+
+.about-list {
+  list-style: none;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 14px;
+  color: var(--slate);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.about-list li::before {
+  content: '✦';
+  color: var(--gold);
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.about-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-formula-block {
+  background: var(--navy-mid);
+  border: 1px solid rgba(200,169,110,0.2);
+  border-left: 3px solid var(--gold);
+  padding: 48px 40px;
+  text-align: center;
+  width: 100%;
+}
+
+.big-formula {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.formula-caption {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--slate);
+  font-weight: 400;
+}
+
+/* ── CONTACT ── */
+.contact {
+  background: var(--navy-deep);
+  text-align: center;
+}
+
+.contact-card {
+  background: var(--navy);
+  border: 1px solid rgba(200,169,110,0.2);
+  border-top: 4px solid var(--gold);
+  max-width: 680px;
+  margin: 60px auto 0;
+  padding: 60px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+.contact-item {
+  padding: 24px;
+  background: var(--navy-mid);
+  border: 1px solid rgba(200,169,110,0.1);
+}
+
+.contact-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.contact-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cream);
+  word-break: break-all;
+}
+
+.free-session-banner {
+  background: var(--gold);
+  padding: 20px 40px;
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.free-session-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.free-session-sub {
+  font-size: 13px;
+  color: rgba(12,26,53,0.7);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.free-session-btn {
+  background: var(--navy);
+  color: var(--gold);
+  padding: 14px 28px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.free-session-btn:hover { background: var(--navy-mid); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy-deep);
+  border-top: 1px solid rgba(200,169,110,0.12);
+  padding: 32px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.footer-note {
+  font-size: 12px;
+  color: var(--slate);
+  font-weight: 300;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px 0;
+}
+.divider-line { flex: 1; height: 1px; background: rgba(200,169,110,0.25); }
+.divider-diamond { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .hero { padding: 100px 24px 60px; }
+  .hero-title { font-size: 52px; }
+  .hero-formula { font-size: 140px; right: 10px; }
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  section { padding: 70px 24px; }
+  .subjects-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .steps::before { display: none; }
+  .about { grid-template-columns: 1fr; gap: 40px; padding: 70px 24px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .gold-bar { padding: 16px 24px; gap: 20px; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+  .free-session-banner { flex-direction: column; text-align: center; }
+  .contact-card { padding: 36px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">M² Tutoring</div>
+  <ul class="nav-links">
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Book Free Session</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-formula">∑∫</div>
+  <div class="hero-content">
+    <p class="eyebrow">Private · In-Home · Expert Instruction</p>
+    <h1 class="hero-title">Master<br>the <em>Math.</em></h1>
+    <p class="hero-subtitle">One-on-one tutoring by a PhD graduate — tailored to your strengths, your goals, and the exam that defines your future.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Book Free Session</a>
+      <a href="#subjects" class="btn-outline">View Subjects</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">PhD</div>
+        <div class="stat-label">Qualified Instructor</div>
+      </div>
+      <div>
+        <div class="stat-num">1-on-1</div>
+        <div class="stat-label">Private Sessions</div>
+      </div>
+      <div>
+        <div class="stat-num">In-Home</div>
+        <div class="stat-label">Your Location</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GOLD BAR -->
+<div class="gold-bar">
+  <span class="gold-bar-item">SAT</span>
+  <span class="gold-bar-dot"></span>
+  <span class="gold-bar-item">MCAT</span>
+  <span class="gold-bar-dot"></span>
+  <span class="gold-bar-item">GRE</span>
+  <span class="gold-bar-dot"></span>
+  <span class="gold-bar-item">Mid-Terms</span>
+  <span class="gold-bar-dot"></span>
+  <span class="gold-bar-item">Finals</span>
+</div>
+
+<!-- SUBJECTS -->
+<section class="subjects" id="subjects">
+  <div class="reveal">
+    <p class="section-eyebrow">What We Cover</p>
+    <h2 class="section-title">Every Exam.<br><em>Every Subject.</em></h2>
+    <p class="section-lead">From standardized tests to semester exams, expert instruction across all levels of mathematics.</p>
+  </div>
+  <div class="subjects-grid reveal" style="transition-delay: 0.1s;">
+    <div class="subject-card">
+      <div class="subject-tag">SAT</div>
+      <div class="subject-name">College Admissions</div>
+      <p class="subject-desc">Comprehensive math prep covering all SAT quantitative sections — algebra, data analysis, and advanced math — with proven test-taking strategies.</p>
+    </div>
+    <div class="subject-card">
+      <div class="subject-tag">MCAT</div>
+      <div class="subject-name">Medical School</div>
+      <p class="subject-desc">Targeted preparation for the MCAT's Chemical & Physical Foundations section, with emphasis on applied mathematics and quantitative reasoning.</p>
+    </div>
+    <div class="subject-card">
+      <div class="subject-tag">GRE</div>
+      <div class="subject-name">Graduate School</div>
+      <p class="subject-desc">Master the GRE Quantitative Reasoning section with focused practice on arithmetic, algebra, geometry, and data interpretation.</p>
+    </div>
+    <div class="subject-card" style="grid-column: 1 / -1;">
+      <div class="subject-tag" style="font-size:16px; padding: 8px 16px;">Mid-Terms &amp; Finals</div>
+      <div class="subject-name">High School &amp; College Courses</div>
+      <p class="subject-desc">In-depth support for semester exams across all core math disciplines — from high school through university level.</p>
+      <div class="subject-subs">
+        <span class="subject-sub-pill">Geometry</span>
+        <span class="subject-sub-pill">Algebra</span>
+        <span class="subject-sub-pill">Calculus</span>
+        <span class="subject-sub-pill">Differential Equations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="reveal" style="text-align:center; max-width: 560px; margin: 0 auto;">
+    <p class="section-eyebrow">The Process</p>
+    <h2 class="section-title">How It <em>Works</em></h2>
+  </div>
+  <div class="steps reveal" style="transition-delay: 0.15s;">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Free Consultation</div>
+      <p class="step-desc">We start with a no-commitment conversation to understand your goals, timeline, and current level.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Personalized Evaluation</div>
+      <p class="step-desc">A tailored diagnostic assessment pinpoints exactly where you are — identifying strengths to build on and gaps to close.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Custom Study Plan</div>
+      <p class="step-desc">A structured plan is built around your schedule, learning style, and the specific exam or course you're preparing for.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">In-Home Sessions</div>
+      <p class="step-desc">Private one-on-one lessons in your home — focused, comfortable, and entirely centered on your progress.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="reveal">
+    <p class="section-eyebrow">Your Instructor</p>
+    <h2 class="section-title">Real Expertise.<br><em>Real Results.</em></h2>
+    <div class="about-badge">
+      <span class="phd-big">PhD</span>
+      <span class="phd-small">Graduate</span>
+    </div>
+    <p class="section-lead">Not just a tutor — a PhD graduate with deep, university-level mastery of mathematics. The difference shows in every session.</p>
+    <ul class="about-list">
+      <li>Advanced graduate training in mathematics</li>
+      <li>Experienced with students from high school through professional programs</li>
+      <li>Explains concepts clearly — not just tricks, but genuine understanding</li>
+      <li>Flexible evenings and weekends to fit any schedule</li>
+      <li>Comes to your home — no commute, no disruption</li>
+    </ul>
+  </div>
+  <div class="reveal" style="transition-delay: 0.2s;">
+    <div class="about-formula-block">
+      <div class="big-formula">∫∑f(x)</div>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <p class="formula-caption" style="color: var(--gold); font-size:14px; font-family:'Playfair Display',serif; font-style:italic; font-weight:400; margin-bottom:12px;">"Not just tricks — real understanding."</p>
+      <p class="formula-caption">PhD-level instruction that builds lasting mastery</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <p class="section-eyebrow">Get Started</p>
+    <h2 class="section-title">Book Your <em>Free</em><br>First Session</h2>
+    <p class="section-lead" style="margin: 0 auto;">No commitment. Just one session to see the difference expert instruction makes.</p>
+  </div>
+  <div class="contact-card reveal" style="transition-delay: 0.15s;">
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="contact-label">Phone</div>
+        <div class="contact-value">(615) 717-5571</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-label">Email</div>
+        <div class="contact-value" style="font-size:15px;">mamoarefian@gmail.com</div>
+      </div>
+    </div>
+    <div class="free-session-banner">
+      <div>
+        <div class="free-session-text">First Session is Free</div>
+        <div class="free-session-sub">Call or email to schedule your personalized evaluation</div>
+      </div>
+      <a href="tel:6157175571" class="free-session-btn">Call Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">M² Tutoring</div>
+  <div class="footer-note">Private In-Home Math Instruction · SAT · MCAT · GRE · High School &amp; College</div>
+  <div class="footer-note">(615) 717-5571</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
